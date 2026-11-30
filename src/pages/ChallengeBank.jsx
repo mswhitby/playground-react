@@ -12,7 +12,7 @@ export default function ChallengeBank({ filterCourse, onSelect, onBrowseCourse, 
   const [topic,setTopic]=useState('all');
   const [language,setLanguage]=useState('all');
   const course=filterCourse||'all';
-  const activeCatalog=pythonOnly ? (catalog||[]) : challengeCatalog;
+  const activeCatalog=pythonOnly ? (catalog||[]).filter(item=>item.kind!=='lesson') : challengeCatalog;
   const activeLanguages=pythonOnly ? ['python'] : challengeLanguages;
   const activeTopics=pythonOnly ? [...new Set(activeCatalog.flatMap(item=>item.tags))].sort((a,b)=>a.localeCompare(b)) : challengeTopics;
   const visible=useMemo(()=>pythonOnly
@@ -41,8 +41,8 @@ export default function ChallengeBank({ filterCourse, onSelect, onBrowseCourse, 
     {error && pythonOnly && <p role="alert">Could not load the published CS1 challenges: {error}. No demo problems were substituted.</p>}
     {visible.length?<div className="challenge-card-grid">{visible.map(c=><a key={c.id} className="challenge-card surface-card" href={challengePath(c.id)}
       onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onSelect(c.id);}}>
-      <div className="challenge-card-top"><span className={'challenge-level level-'+c.difficulty.toLowerCase().replace(' ','-')}>{c.difficulty}</span><span className="challenge-points">{gradeFor("challenge:"+c.id,grades) ? `${gradeFor("challenge:"+c.id,grades).earned} / ${gradeFor("challenge:"+c.id,grades).possible} pts earned` : pythonOnly ? `${c.points} pts · practice only` : `${c.points} pts available`}</span></div>
-      <h3>{c.title}</h3><p>{c.summary}</p>
+      <div className="challenge-card-top"><span className={'challenge-level level-'+c.difficulty.toLowerCase().replace(' ','-')}>{c.difficulty}</span><span className="challenge-points">{gradeFor("challenge:"+c.id,grades) ? `${gradeFor("challenge:"+c.id,grades).earned} / ${gradeFor("challenge:"+c.id,grades).possible} pts earned` : pythonOnly ? c.practiceOnly ? 'Practice only' : `${c.points} pts · practice only` : `${c.points} pts available`}</span></div>
+      <h3>{c.title}</h3><p>{c.summary}</p>{c.contentSource && <small>{c.contentSource.provider}</small>}
       <div className="challenge-tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div>
       <div className="challenge-course-tags">{c.suggestedCourses.slice(0,3).map(id=><span title={getCourse(id)?.label} key={id}>{getCourse(id)?.short||id}</span>)}{c.suggestedCourses.length>3&&<span>+{c.suggestedCourses.length-3}</span>}</div>
       <span className="challenge-open">Open challenge <ArrowUpRight size={16}/></span>

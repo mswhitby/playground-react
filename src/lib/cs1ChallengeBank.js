@@ -1,10 +1,11 @@
 // Use the published CS1 challenge contracts packaged by the canonical Playground.
 // No private solutions, hidden tests, sample students, or fake grades belong here.
+import {publicContentMetadata,externalPracticeActivities} from './externalContent.js';
 export const PYTHON_ONLY_NOTICE = 'Python challenges are available now. More languages are coming later.';
 
 export function publishedCs1Challenges(course) {
   if (!Array.isArray(course?.challenges)) return [];
-  return course.challenges
+  const original=course.challenges
     .filter(row => row && typeof row.id === 'string' && typeof row.starter === 'string' &&
       Array.isArray(row.examples) && row.examples.length > 0 &&
       row.examples.every(sample => typeof sample.call === 'string' && typeof sample.expected === 'string'))
@@ -26,8 +27,12 @@ export function publishedCs1Challenges(course) {
       suggestedCourses: ['computer-science-1'],
       languages: ['python'],
       prerequisites: [],
+      ...publicContentMetadata(row),
     }))
     .sort((a,b) => a.title.localeCompare(b.title));
+  const ids=new Set(original.map(row=>row.id));
+  return [...original,...externalPracticeActivities(course.externalPractice).filter(row=>!ids.has(row.id))]
+    .sort((a,b)=>a.title.localeCompare(b.title));
 }
 
 export function filterPublishedCs1Challenges(catalog,{query='',topic='all',difficulty='all',course='all',language='all'}={}) {

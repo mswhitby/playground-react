@@ -4,7 +4,7 @@ import { courseLessonIds, getCourseLesson, lessonIdsOf, lessonTitleOf, unitNumbe
 import { courseProgress } from '../lib/completion.js';
 import { selectedCourseColor } from '../lib/courseColors.js';
 import { statusFor,dueLabel } from '../lib/gradebook.js';
-import { challengesPath, playgroundPath, projectPath } from '../lib/routes.js';
+import { challengesPath, challengePath, playgroundPath, projectPath } from '../lib/routes.js';
 
 export default function CourseLanding({ course, openCourse, openProject, openChallenges, completedLessons = [], assignments = [], grades = [], courseColors = {}, onSetCourseColor, onResetCourseColor, readOnlyMode = false }) {
   const progress = courseProgress(course, completedLessons);
@@ -97,6 +97,18 @@ export default function CourseLanding({ course, openCourse, openProject, openCha
               event.preventDefault(); openProject(course.id,project.id);
             }}>
             <span className="unit-lesson-label"><strong>{project.title}</strong><small>{project.steps.length} steps · {project.summary}</small></span>
+            <ArrowUpRight size={16}/>
+          </a>)}
+        </div>
+      </section>}
+      {course.externalPracticeError && <p role="status">{course.externalPracticeError}</p>}
+      {!!course.externalActivities?.some(item=>item.kind==='lesson') && <section className="course-projects surface-card">
+        <div className="eyebrow">Optional · ungraded</div>
+        <h2>Supplemental Lessons</h2>
+        <p>Practice additional concepts with curated external content. These lessons do not change your required course progress.</p>
+        <div className="unit-card-grid">
+          {course.externalActivities.filter(item=>item.kind==='lesson').map(item=><a key={item.id} className="unit-lesson-link" href={challengePath(item.id)}>
+            <span className="unit-lesson-label"><strong>{item.title}</strong><small>{item.contentSource.provider} · {item.tags.join(', ')}</small></span>
             <ArrowUpRight size={16}/>
           </a>)}
         </div>

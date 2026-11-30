@@ -1,3 +1,4 @@
+import LearningResources from './LearningResources.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { tsiQuestions } from '../../data/tsiQuestions.js';
@@ -65,6 +66,7 @@ export default function InstructionsPane({ lessonId, task, isTsi = false, tsiAns
       ) : <>
         <div className="markdown-preview" role="tabpanel">
           <div dangerouslySetInnerHTML={{__html:html}}/>
+          <LearningResources task={task} showLinks={tab==='learn'}/>
           {isTsi && tsiAnswer && <section className="tsi-worked-solution" role="status">
             <h3>{tsiAnswer.correct?'Why that works':'Review the solution'}</h3>
             <p>{tsiQuestions[lessonId]?.explanation}</p>

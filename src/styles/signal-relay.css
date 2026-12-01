@@ -1,0 +1,38 @@
+/* Opt-in graphical practice pilot. Theme uses the existing Playground tokens. */
+.signal-heading{padding-bottom:18px}
+.signal-pilot-notice{border-left:3px solid var(--accent);padding:11px 13px;background:var(--surface-2);border-radius:8px;color:var(--soft);font-size:13px;line-height:1.5}
+.signal-workspace{display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,1.3fr);gap:18px;align-items:start}
+.signal-left{min-width:0;display:grid;gap:18px}
+.signal-panel{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--card-shadow);overflow:hidden;min-width:0}
+.signal-panel h2{font-size:19px;margin:5px 0}
+.signal-instructions .pane-header{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.signal-copy{padding:18px 20px;color:var(--soft);font-size:14px;line-height:1.65}
+.signal-copy h2,.signal-copy h3{color:var(--text)}
+.signal-copy h3{margin:18px 0 8px;font-size:14px}
+.signal-copy p{margin:8px 0}.signal-copy dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:10px 0}
+.signal-copy dt{font-family:var(--mono);color:var(--text);font-weight:600}.signal-copy dd{margin:0}
+.signal-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.signal-moves div{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px;display:grid;gap:3px}
+.signal-moves span{font-size:11px}.signal-moves code,.signal-turn-info code{font-family:var(--mono);color:var(--text)}
+.signal-copy .signal-attribution{font-size:11px;color:var(--muted);margin:20px 0 0;border-top:1px solid var(--border);padding-top:12px}
+.signal-headed{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.signal-headed .eyebrow{color:var(--accent)}
+.signal-pill{font-size:11px;color:var(--soft);border:1px solid var(--border);border-radius:20px;padding:5px 9px;background:var(--surface-2)}
+.signal-example-label{display:flex;align-items:center;gap:10px;padding:0 16px 12px;font-size:12px;color:var(--soft)}
+.signal-example-label select{min-width:0;flex:1;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text);font:inherit;padding:9px}
+.signal-board-wrap{margin:0 12px;border-radius:12px;overflow:hidden;background:#182432}.signal-board{display:block;width:100%;height:auto}
+.signal-drone{transition:cx .45s ease,cy .45s ease}
+.signal-legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 16px;font-size:12px;color:var(--soft)}
+.signal-legend span{display:flex;align-items:center;gap:5px}.signal-legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.signal-legend .drone{background:#60a5fa}.signal-legend .beacon{background:#38d9a9}.signal-legend .jammer{background:#ef4444;border-radius:2px}
+.signal-stats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border);color:var(--soft);font-size:12px}
+.signal-stats strong{color:var(--text);margin-left:4px;font-variant-numeric:tabular-nums}.signal-win{color:var(--pass);font-weight:700}.signal-loss{color:var(--warn);font-weight:700}
+.signal-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 16px 16px}.signal-controls .btn{display:flex;align-items:center;gap:5px;font-size:12px}.signal-controls input{flex-basis:100%;width:100%;accent-color:var(--accent)}
+.signal-turn-info{display:grid;gap:7px;padding:16px;border-top:1px solid var(--border);color:var(--soft);font-size:13px}.signal-turn-info code{background:var(--code-bg);padding:10px;border-radius:8px}
+.signal-turn-info small,.signal-hint{color:var(--muted);font-size:11px}
+.signal-code-box{height:300px;min-height:200px;max-height:650px;resize:vertical;overflow:auto;border-block:1px solid var(--border)}
+.signal-editor-controls{padding:12px;display:flex;gap:7px;flex-wrap:wrap}.signal-editor-controls .btn{display:flex;align-items:center;gap:5px;font-size:12px}.signal-editor-controls .btn:disabled{opacity:.5;cursor:not-allowed}
+.signal-hint{padding:0 12px 12px;margin:0}
+@media(max-width:1150px){.signal-workspace{grid-template-columns:minmax(0,1fr)}.signal-replay{order:-1}}
+@media(max-width:500px){.signal-copy{padding:12px}.signal-headed{padding:12px}.signal-code-box{height:260px}.signal-moves div{padding:7px}.signal-board-wrap{margin:0 7px}.signal-controls{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.signal-drone{transition:none}}

@@ -24,6 +24,8 @@ import Journals from './pages/Journals.jsx';
 import Grades from './pages/Grades.jsx';
 import ChallengeBank from './pages/ChallengeBank.jsx';
 import ChallengeDetail from './pages/ChallengeDetail.jsx';
+import SignalRelayChallenge from './pages/SignalRelayChallenge.jsx';
+import {loadSignalRelayPilot,signalRelayMode,signalRelayCard,SIGNAL_RELAY_ID} from './lib/signalRelay.js';
 
 export default function App() {
   // Deep links and browser Back/Forward always win over stored UI preferences.
@@ -57,8 +59,20 @@ export default function App() {
         contentLoadingError:contentErrors[course.id] || null};
   }),[publishedContent,contentErrors]);
 
-  const integrationChallenges = useMemo(() => cs1IntegrationMode
-    ? publishedCs1Challenges(publishedContent['computer-science-1']) : null, [publishedContent]);
+  const [signalRelay,setSignalRelay]=useState(null);
+  useEffect(()=>{
+    if(!signalRelayMode)return;
+    const controller=new AbortController();
+    loadSignalRelayPilot({signal:controller.signal}).then(value=>{if(!controller.signal.aborted)setSignalRelay(value)});
+    return ()=>controller.abort();
+  },[]);
+  const integrationChallenges = useMemo(() => {
+    if(!cs1IntegrationMode)return null;
+    const original=publishedCs1Challenges(publishedContent['computer-science-1']);
+    const pilot=signalRelayCard(signalRelay);
+    return pilot && !original.some(item=>item.id===pilot.id)
+      ? [...original,pilot].sort((a,b)=>a.title.localeCompare(b.title)) : original;
+  }, [publishedContent,signalRelay]);
 
   useEffect(() => {
     if(!cs1IntegrationMode)return;
@@ -236,9 +250,11 @@ export default function App() {
             <Grades grades={grades} assignments={courseAssignments} completedLessons={completedWithGrades} readOnlyMode={cs1IntegrationMode} weeklyPoints={readOnlyAccount.weeklyPoints} accountStatus={readOnlyAccount.status}/>
           ) : page === 'challenges' ? (
             <ChallengeBank grades={grades} filterCourse={route.filterCourse} onSelect={(id) => navigate(challengePath(id))} onBrowseCourse={(id) => navigate(challengesPath(id))}
-              catalog={integrationChallenges} pythonOnly={cs1IntegrationMode} loading={cs1IntegrationMode&&contentLoading} error={contentErrors['computer-science-1']} />
+              catalog={integrationChallenges} pythonOnly={cs1IntegrationMode} graphicalPilot={!!signalRelay} loading={cs1IntegrationMode&&contentLoading} error={contentErrors['computer-science-1']} />
           ) : page === 'challenge' ? (
-            <ChallengeDetail key={route.challengeId} challengeId={route.challengeId} grades={grades} onBack={() => navigate(integrationChallenges?.find(item=>item.id===route.challengeId)?.kind==='lesson' ? playgroundPath('computer-science-1') : challengesPath())}
+            signalRelay && route.challengeId===SIGNAL_RELAY_ID && integrationChallenges?.some(item=>item.id===SIGNAL_RELAY_ID && item.source==='signal-relay-pilot') ? (
+              <SignalRelayChallenge key={route.challengeId} data={signalRelay} onBack={()=>navigate(challengesPath())}/>
+            ) : <ChallengeDetail key={route.challengeId} challengeId={route.challengeId} grades={grades} onBack={() => navigate(integrationChallenges?.find(item=>item.id===route.challengeId)?.kind==='lesson' ? playgroundPath('computer-science-1') : challengesPath())}
               publishedChallenge={integrationChallenges?.find(item=>item.id===route.challengeId)} pythonOnly={cs1IntegrationMode} />
           ) : page === 'journals' ? (
             <Journals submissions={journalSubmissions} setSubmissions={setJournalSubmissions} />

@@ -4,10 +4,17 @@
 
 
 
-**Last updated:** November 17, 2026 (America/Chicago).  
+**Last updated:** December 1, 2026 (America/Chicago).  
 **Primary repo:** `mswhitby/playground-react`  
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
+
+## December 1, 2026 — Signal Relay graphical C# practice
+
+- [Draft React PR #18](https://github.com/mswhitby/playground-react/pull/18) from `feature/signal-relay-graphical-practice-20261201`, stacked on Exercism PR #17. Tested React code SHA `229e34d48ffc98b5208e8da40524a9bf8580a66f`; [React CI 46719784889](https://github.com/mswhitby/playground-react/actions/runs/46719784889) passed 103/103 and build.
+- Both read-only integration and graphical-pilot flags required. Signal Relay is one zero-point C# practice entry in the universal bank; local CodeMirror draft, Solve/Learn, recorded successful/unsuccessful playback, no learner execution, no official points, disabled Run/Submit. Existing 40 CS1 lessons, original 24 challenges and optional Exercism content untouched.
+- Canonical [Playground PR #37](https://github.com/mswhitby/playground/pull/37) exports actual SDK replay coordinates and assembles the isolated build. [Combined CI 46720763825](https://github.com/mswhitby/playground/actions/runs/46720763825) passed with all 26 cards, two replays, draft persistence, mobile and no write/error checks. [Actual screenshots](https://github.com/mswhitby/playground/actions/runs/46720763825/artifacts/15527202724). Canonical master handoff records precise scope and outstanding full-production workspace test failure.
+- No deployment or merge. Review and obtain explicit approval for isolated publication; actual school devices and secure learner execution are not yet verified.
 
 ## November 17, 2026 — real CS1 Python challenges in the universal integration bank
 

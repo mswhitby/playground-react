@@ -25,10 +25,33 @@ export function modeForLanguage(language) {
 }
 
 /** Bundle the same CodeMirror 5 editor family used by the published Playground. */
-export default function CodeEditor({ value, onChange, language }) {
+export default function CodeEditor({ value, onChange, language, starter, starterFolds, foldReset }) {
   const inputRef = useRef(null);
   const editorRef = useRef(null);
   const changeRef = useRef(onChange);
+  const foldConfig = useRef({starter,starterFolds});
+  foldConfig.current = {starter,starterFolds};
+  const folds = useRef([]);
+  function foldStarter(editor) {
+    const {starter,starterFolds} = foldConfig.current;
+    if (!starterFolds?.length || editor.getValue() !== starter) return;
+    editor.operation(() => {
+      folds.current.forEach(marker => marker.clear());
+      folds.current = starterFolds.map(({start,end}) => {
+        const first = editor.getLine(start), last = editor.getLine(end);
+        const widget = document.createElement('button');
+        widget.type = 'button';
+        widget.className = 'starter-comment-fold';
+        widget.textContent = '… documentation (' + (end-start+1) + ' lines)';
+        widget.title = 'Expand starter documentation';
+        widget.setAttribute('aria-label','Expand starter documentation, '+(end-start+1)+' lines');
+        const mark = editor.markText({line:start,ch:first.match(/^\s*/)[0].length},{line:end,ch:last.length},
+          {collapsed:true,replacedWith:widget,clearOnEnter:true});
+        widget.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); mark.clear(); editor.refresh(); });
+        return mark;
+      });
+    });
+  }
   changeRef.current = onChange;
 
   useEffect(() => {
@@ -59,11 +82,14 @@ export default function CodeEditor({ value, onChange, language }) {
     editor.getInputField().setAttribute('aria-label', 'Code editor');
     editor.on('change', cm => changeRef.current?.(cm.getValue()));
     editorRef.current = editor;
+    foldStarter(editor);
     const observer = typeof ResizeObserver !== 'undefined'
       ? new ResizeObserver(() => editor.refresh()) : null;
     observer?.observe(editor.getWrapperElement());
     return () => {
       observer?.disconnect();
+      folds.current.forEach(marker => marker.clear());
+      folds.current = [];
       editor.toTextArea();
       editorRef.current = null;
     };
@@ -73,10 +99,17 @@ export default function CodeEditor({ value, onChange, language }) {
     const editor = editorRef.current;
     if (editor && editor.getValue() !== value) {
       const cursor = editor.getCursor();
+      folds.current.forEach(marker => marker.clear());
+      folds.current = [];
       editor.setValue(value ?? '');
       editor.setCursor(cursor);
+      foldStarter(editor);
     }
   }, [value]);
+
+  useEffect(() => {
+    if (foldReset && editorRef.current) foldStarter(editorRef.current);
+  }, [foldReset]);
 
   return <div className="code-editor-wrap">
     <textarea ref={inputRef} aria-label="Code editor" defaultValue={value} spellCheck={false}/>

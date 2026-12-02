@@ -4,10 +4,15 @@
 
 
 
-**Last updated:** November 17, 2026 (America/Chicago).  
+**Last updated:** December 2, 2026 (America/Chicago).  
 **Primary repo:** `mswhitby/playground-react`  
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
+
+## December 2, 2026 — Exercism Solve / Learn and starter documentation
+
+- Draft PR #17 only: the eight optional Exercism activities now read a concise author-supplied Solve prompt, with the full introduction on Learn step 1, instructions on step 2, and each numbered task on subsequent pages. Original examples, reference links, public checks, IDs, attribution and zero-point behavior are retained.
+- Imported Python starter metadata identifies multiline docstrings/comment blocks. Fresh or reset starter code collapses these visually; the original text remains editable and executable. Saved modified drafts are not auto-folded. Short TODO cues remain visible. No change to core course/challenge code or production deployment.
 
 ## November 17, 2026 — real CS1 Python challenges in the universal integration bank
 

@@ -28,3 +28,7 @@
 :root[data-theme="light"] .code-editor-wrap .cm-atom,
 :root[data-theme="light"] .code-editor-wrap .cm-builtin {color:#6b2a9c;}
 .code-editor-wrap .CodeMirror-hints {z-index:120;}
+
+/* Collapsed imported starter documentation is still part of the editable source. */
+.starter-comment-fold { border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; font: inherit; color: inherit; opacity: .75; background: transparent; cursor: pointer; }
+.starter-comment-fold:hover, .starter-comment-fold:focus-visible { opacity: 1; }

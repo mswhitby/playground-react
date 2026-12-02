@@ -37,9 +37,53 @@ export function externalPracticeActivities(catalog) {
       difficulty:String(row.difficulty||'Easy'),starter:row.starter,source:'published-cs1',
       summary:row.kind==='lesson'?'Guided external concept lesson':'External practice challenge',
       instructions:row.instructions,introduction:row.introduction,
+      solve:typeof row.solve==='string' && row.solve.trim() ? row.solve : null,
+      starterFolds:validatedStarterFolds(row.starter,row.starterFolds),
       examples:row.cases.map(c=>({call:c.call,expected:c.expected})),
       tags:(Array.isArray(row.skills)?row.skills:[]).filter(x=>typeof x==='string'),
       prerequisites:(Array.isArray(row.prerequisites)?row.prerequisites:[]).filter(x=>typeof x==='string'),
       suggestedCourses:['computer-science-1'],languages:['python'],...meta}];
   });
+}
+
+/** Keep the full introduction and each numbered upstream task on its own page. */
+export function externalLearnPages(introduction, instructions) {
+  const intro = introduction.trim();
+  const pages = [[]], references = [];
+  let fence = null;
+  for (const line of instructions.split(/\r?\n/)) {
+    const match = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (match && match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim()) fence = null;
+    } else if (match) {
+      fence = match[1];
+    } else if (/^ {0,3}\[[^\]]+\]:\s+/.test(line)) {
+      references.push(line);
+      continue;
+    } else if (/^ {0,3}##\s+\d+[.)]\s+/.test(line)) {
+      pages.push([]);
+    }
+    pages[pages.length - 1].push(line);
+  }
+  const sections = pages.map(lines => lines.join('\n').trim()).filter(Boolean);
+  return [
+    /^#\s/.test(intro) ? intro : '# Introduction\n\n' + intro,
+    ...sections.map(section => section + (references.length ? '\n\n' + references.join('\n') : ''))
+  ];
+}
+
+/** Only accept complete, non-overlapping, in-bounds multiline starter ranges. */
+export function validatedStarterFolds(starter, ranges) {
+  if (!Array.isArray(ranges)) return [];
+  const lines = starter.split('\n');
+  const result = [];
+  let previousEnd = -1;
+  for (const range of ranges) {
+    if (!Number.isInteger(range?.start) || !Number.isInteger(range?.end) ||
+        range.start <= previousEnd || range.start < 0 || range.end <= range.start ||
+        range.end >= lines.length) return [];
+    result.push({start:range.start,end:range.end});
+    previousEnd = range.end;
+  }
+  return result;
 }

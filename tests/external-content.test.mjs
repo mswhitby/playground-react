@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {externalPracticeActivities,publicContentMetadata} from '../src/lib/externalContent.js';
+import {externalPracticeActivities,publicContentMetadata,externalLearnPages,validatedStarterFolds} from '../src/lib/externalContent.js';
 import {publishedCs1Challenges} from '../src/lib/cs1ChallengeBank.js';
 import {applyCs1PublishedMetadata} from '../src/lib/cs1Integration.js';
 import {courseProgress} from '../src/lib/completion.js';
@@ -29,4 +29,27 @@ test('supplemental lessons are routable without changing required-course progres
   assert.deepEqual(courseProgress(result,['old']),{completed:1,total:1,percent:100});
   assert.equal(result.externalActivities.length,1);
   assert.deepEqual(publishedCs1Challenges(catalog).map(x=>x.id).sort(),['exercism-python-pilot','original']);
+});
+
+test('external Learn pages preserve the whole intro, instructions, task examples and reference links',()=>{
+  const introduction='# Introduction\n\n## Concepts\n\nRead this first.';
+  const instructions='# Instructions\n\nOverview [ref][r]\n\n## 1. First\n\n```python\n## 2. Not a task\n```\n\n## 2. Second\n\n[link][r]\n\n[r]: https://example.com';
+  const pages=externalLearnPages(introduction,instructions);
+  assert.equal(pages.length,4);
+  assert.equal(pages[0],introduction);
+  assert.match(pages[1],/^# Instructions/);
+  assert.match(pages[2],/## 2. Not a task/);
+  assert.match(pages[3],/^## 2. Second/);
+  assert.ok(pages.slice(1).every(page=>page.includes('[r]: https://example.com')));
+  assert.equal(externalLearnPages('Intro','# Instructions\n\nDo it.').length,2);
+});
+test('optional solve and documentation folds are allowed without changing old catalogs',()=>{
+  const starter='"""doc\nnotes\n"""\npass';
+  assert.equal(externalPracticeActivities(pilot)[0].solve,null);
+  const [item]=externalPracticeActivities({schemaVersion:1,activities:[{...row,starter,solve:'Short prompt',starterFolds:[{start:0,end:2}]}]});
+  assert.equal(item.solve,'Short prompt');
+  assert.deepEqual(item.starterFolds,[{start:0,end:2}]);
+  assert.equal(item.starter,starter);
+  assert.deepEqual(validatedStarterFolds(starter,[{start:0,end:2},{start:2,end:3}]),[]);
+  assert.deepEqual(validatedStarterFolds(starter,[{start:0,end:4}]),[]);
 });

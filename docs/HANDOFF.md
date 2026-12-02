@@ -9,6 +9,11 @@
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
 
+## December 2, 2026 — reproducible isolated integration resolved and deployed
+
+- The failed publisher's unlocked npm dependency resolution could not find Babel code-frame 7.29.17. The registry subsequently provided that version; generated and verified npm lockfile v3 for unchanged package.json (121 dependencies with registry integrity hashes). Both review branches use exactly the same lockfile and CI uses `npm ci`. Clean install, all 112 React unit tests, integration build, and local npm audit (zero reported vulnerabilities) passed.
+- Combined review source `cd1ba8d0d5e02ae86e39b8ee93caed8f952bc56e`; draft PR #17 tested source `afff09adc82797da423e6850a45ff3ce4a0d8381`. Classroom [publisher 46935113814](https://github.com/mswhitby/classroom/actions/runs/46935113814) passed staged Exercism and Signal Relay browser tests; [Pages 46935156705](https://github.com/mswhitby/classroom/actions/runs/46935156705) passed. Published isolated assets commit `5d867518db95e5d0b573f7f9daf4ad35a1ce495f`. Live guest review confirmed refolding via native gutter: `https://www.mswhitby.com/playground/integration/?v=5d86751#/challenges/exercism-python-ghost-gobble-arcade-game`. See canonical handoff for full verification, obsolete retry caveat, and next steps. No production release or merge.
+
 ## December 2, 2026 — reversible editor folding
 
 - Shared CodeMirror editor now uses locally bundled native fold/unfold gutter and Ctrl+Q on a block’s first line, with inline expand controls. Language modes provide function/class/indentation/brace/tag folds; custom token-aware Python triple-quoted documentation and contiguous full-line comment ranges preserve TODO/FIXME cues. Catalog metadata only determines initial default folds for untouched/reset imported starters; modified drafts remain open on reload and can be folded on demand using live line positions. Folding is display-only; it never changes saved or executed source. No new dependencies or runtime services. Tests and isolated review publication are tracked in the canonical handoff.

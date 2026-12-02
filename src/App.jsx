@@ -238,7 +238,7 @@ export default function App() {
             <ChallengeBank grades={grades} filterCourse={route.filterCourse} onSelect={(id) => navigate(challengePath(id))} onBrowseCourse={(id) => navigate(challengesPath(id))}
               catalog={integrationChallenges} pythonOnly={cs1IntegrationMode} loading={cs1IntegrationMode&&contentLoading} error={contentErrors['computer-science-1']} />
           ) : page === 'challenge' ? (
-            <ChallengeDetail key={route.challengeId} challengeId={route.challengeId} grades={grades} onBack={() => navigate(challengesPath())}
+            <ChallengeDetail key={route.challengeId} challengeId={route.challengeId} grades={grades} onBack={() => navigate(integrationChallenges?.find(item=>item.id===route.challengeId)?.kind==='lesson' ? playgroundPath('computer-science-1') : challengesPath())}
               publishedChallenge={integrationChallenges?.find(item=>item.id===route.challengeId)} pythonOnly={cs1IntegrationMode} />
           ) : page === 'journals' ? (
             <Journals submissions={journalSubmissions} setSubmissions={setJournalSubmissions} />

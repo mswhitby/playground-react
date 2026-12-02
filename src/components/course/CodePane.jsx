@@ -27,7 +27,8 @@ export default function CodePane({lessonId,task}) {
   const previewRequest=useRef(null);
   const timeout=useRef(null);
   const [running,setRunning]=useState(false);
-  const [code,setCode]=useState(task.starter || '');
+  const [code,setCode]=useState(()=>readString(codeKey) ?? task.starter ?? '');
+  const [foldReset,setFoldReset]=useState(0);
   const [consoleText,setConsoleText]=useState(task.console || 'Press Run to execute the code.');
   const [savedMessage,setSavedMessage]=useState('');
   const [checksText,setChecksText]=useState('Choose Check to run the published examples. Your scores are not recorded.');
@@ -249,6 +250,7 @@ export default function CodePane({lessonId,task}) {
     }
     if(action==='Reset'){
       setCode(task.starter || '');
+      setFoldReset(n=>n+1);
       writeString(codeKey,task.starter || '');
       setCheckRows(null);setPreviewDoc('');
       setChecksText('Choose Check to run published examples again.');
@@ -263,7 +265,7 @@ export default function CodePane({lessonId,task}) {
       <div className="right-meta">{task.language.toUpperCase()} <Chip>Live practice</Chip></div>
     </div>
     <div className="code-workspace" ref={workspace} style={{'--editor-height':editorHeight+'px'}}>
-      <CodeEditor value={code} language={task.language} onChange={value=>{
+      <CodeEditor value={code} language={task.language} starter={task.starter} starterFolds={task.starterFolds} foldReset={foldReset} onChange={value=>{
         setCode(value);
         if(isProjectDraft||isChallenge)writeString(codeKey,value);
         setSavedMessage('');setCheckRows(null);

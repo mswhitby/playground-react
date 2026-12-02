@@ -28,3 +28,17 @@
 :root[data-theme="light"] .code-editor-wrap .cm-atom,
 :root[data-theme="light"] .code-editor-wrap .cm-builtin {color:#6b2a9c;}
 .code-editor-wrap .CodeMirror-hints {z-index:120;}
+
+/* Native reversible folding for editable source, independent of code content. */
+.code-editor-wrap .CodeMirror-foldgutter {width:16px;}
+.code-editor-wrap .CodeMirror-foldgutter-open,
+.code-editor-wrap .CodeMirror-foldgutter-folded {color:var(--muted);text-align:center;cursor:pointer;}
+.code-editor-wrap .CodeMirror-foldgutter-open:hover,
+.code-editor-wrap .CodeMirror-foldgutter-folded:hover {color:var(--text);}
+.code-editor-wrap .editor-fold-widget {border:1px solid var(--border);border-radius:4px;padding:0 5px;font:inherit;color:var(--muted);background:var(--surface-2);cursor:pointer;}
+.code-editor-wrap .editor-fold-widget:hover,
+.code-editor-wrap .editor-fold-widget:focus-visible {color:var(--text);border-color:var(--text);}
+
+
+/* Documentation retains its descriptive first line and original delimiters. */
+.code-editor-wrap .editor-fold-preview {white-space:nowrap;text-align:left;}

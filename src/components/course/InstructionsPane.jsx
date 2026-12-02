@@ -1,3 +1,4 @@
+import LearningResources from './LearningResources.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { tsiQuestions } from '../../data/tsiQuestions.js';
@@ -43,9 +44,9 @@ export default function InstructionsPane({ lessonId, task, isTsi = false, tsiAns
         {isTsi ? <strong className="tsi-learn-title">Learn</strong> : (
           <div className="tabs compact" role="tablist" aria-label="Lesson views">
             <button role="tab" aria-selected={tab==='solve'} className={tab==='solve'?'active':''}
-              onClick={() => {setTab('solve');setStep(0);}}>Solve</button>
+              onClick={() => setTab('solve')}>Solve</button>
             <button role="tab" aria-selected={tab==='learn'} className={tab==='learn'?'active':''}
-              onClick={() => {setTab('learn');setStep(0);}}>Learn</button>
+              onClick={() => setTab('learn')}>Learn</button>
           </div>
         )}
         <button type="button" className={cn('icon-button',editing&&'active')}
@@ -65,6 +66,7 @@ export default function InstructionsPane({ lessonId, task, isTsi = false, tsiAns
       ) : <>
         <div className="markdown-preview" role="tabpanel">
           <div dangerouslySetInnerHTML={{__html:html}}/>
+          <LearningResources task={task} showLinks={tab==='learn'}/>
           {isTsi && tsiAnswer && <section className="tsi-worked-solution" role="status">
             <h3>{tsiAnswer.correct?'Why that works':'Review the solution'}</h3>
             <p>{tsiQuestions[lessonId]?.explanation}</p>

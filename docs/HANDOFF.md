@@ -4,10 +4,35 @@
 
 
 
-**Last updated:** November 17, 2026 (America/Chicago).  
+**Last updated:** December 2, 2026 (America/Chicago).  
 **Primary repo:** `mswhitby/playground-react`  
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
+
+## December 2, 2026 — first-line folded documentation (tested; publication pending)
+
+- Actual opening descriptions now replace generic documentation labels, maintaining the original Python triple quote delimiters or comment marker with an ellipsis. Quote-only openers use the first nonblank description. Accessible label and tooltip retain fold line count; native code folds, gutter, keyboard, default folding, drafts and source are unchanged. No new dependencies.
+- Tested React draft source `5012f2fac50c031cc030a857a0971ad149f34818`; combined review source `fedc0c673b38e72fb7a4a481cbe2f7fd06087f1d`. All 115 React tests, build, 9 canonical adapter tests, both local browser smokes and all 36 caption checks passed. Classroom pins updated in `39059161350036200bfa0ec6366bd5dc1c196084` and trigger retry `e5a84102baa987e18b56ce6281cbf5021b1e8575`. GitHub publisher run not observed yet; prior Pages attempt failed retrieving standard container with GHCR 503. See canonical handoff for current rerun/deploy status. No production release or merge.
+
+## December 2, 2026 — reproducible isolated integration resolved and deployed
+
+- The failed publisher's unlocked npm dependency resolution could not find Babel code-frame 7.29.17. The registry subsequently provided that version; generated and verified npm lockfile v3 for unchanged package.json (121 dependencies with registry integrity hashes). Both review branches use exactly the same lockfile and CI uses `npm ci`. Clean install, all 112 React unit tests, integration build, and local npm audit (zero reported vulnerabilities) passed.
+- Combined review source `cd1ba8d0d5e02ae86e39b8ee93caed8f952bc56e`; draft PR #17 tested source `afff09adc82797da423e6850a45ff3ce4a0d8381`. Classroom [publisher 46935113814](https://github.com/mswhitby/classroom/actions/runs/46935113814) passed staged Exercism and Signal Relay browser tests; [Pages 46935156705](https://github.com/mswhitby/classroom/actions/runs/46935156705) passed. Published isolated assets commit `5d867518db95e5d0b573f7f9daf4ad35a1ce495f`. Live guest review confirmed refolding via native gutter: `https://www.mswhitby.com/playground/integration/?v=5d86751#/challenges/exercism-python-ghost-gobble-arcade-game`. See canonical handoff for full verification, obsolete retry caveat, and next steps. No production release or merge.
+
+## December 2, 2026 — reversible editor folding
+
+- Shared CodeMirror editor now uses locally bundled native fold/unfold gutter and Ctrl+Q on a block’s first line, with inline expand controls. Language modes provide function/class/indentation/brace/tag folds; custom token-aware Python triple-quoted documentation and contiguous full-line comment ranges preserve TODO/FIXME cues. Catalog metadata only determines initial default folds for untouched/reset imported starters; modified drafts remain open on reload and can be folded on demand using live line positions. Folding is display-only; it never changes saved or executed source. No new dependencies or runtime services. Tests and isolated review publication are tracked in the canonical handoff.
+
+## December 2, 2026 — follow-up Solve / Learn refinements and central licensing
+
+- Solve renders the exact pre-task instructional context before an explicit parameter checklist. Learn keeps the complete content and retains the selected page when switching tabs on the same activity. New activities still start at their first step. Original public checks and starter folds remain unchanged.
+- Imported practice links use `Source: [provider] · License: [name]` with a same-site centralized complete license notice (generated from the packaged catalog). A separate tab retains the student's workspace. The canonical publisher validates the central page; other sources without a packaged notice retain their existing fallback.
+- No new services or production release; test results and publication are tracked in the canonical handoff.
+
+## December 2, 2026 — Exercism Solve / Learn and starter documentation
+
+- Draft PR #17 only: the eight optional Exercism activities now read a concise author-supplied Solve prompt, with the full introduction on Learn step 1, instructions on step 2, and each numbered task on subsequent pages. Original examples, reference links, public checks, IDs, attribution and zero-point behavior are retained.
+- Imported Python starter metadata identifies multiline docstrings/comment blocks. Fresh or reset starter code collapses these visually; the original text remains editable and executable. Saved modified drafts are not auto-folded. Short TODO cues remain visible. No change to core course/challenge code or production deployment.
 
 ## November 17, 2026 — real CS1 Python challenges in the universal integration bank
 

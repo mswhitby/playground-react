@@ -9,6 +9,11 @@
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
 
+## December 2, 2026 — first-line folded documentation (tested; publication pending)
+
+- Actual opening descriptions now replace generic documentation labels, maintaining the original Python triple quote delimiters or comment marker with an ellipsis. Quote-only openers use the first nonblank description. Accessible label and tooltip retain fold line count; native code folds, gutter, keyboard, default folding, drafts and source are unchanged. No new dependencies.
+- Tested React draft source `5012f2fac50c031cc030a857a0971ad149f34818`; combined review source `fedc0c673b38e72fb7a4a481cbe2f7fd06087f1d`. All 115 React tests, build, 9 canonical adapter tests, both local browser smokes and all 36 caption checks passed. Classroom pins updated in `39059161350036200bfa0ec6366bd5dc1c196084` and trigger retry `e5a84102baa987e18b56ce6281cbf5021b1e8575`. GitHub publisher run not observed yet; prior Pages attempt failed retrieving standard container with GHCR 503. See canonical handoff for current rerun/deploy status. No production release or merge.
+
 ## December 2, 2026 — reproducible isolated integration resolved and deployed
 
 - The failed publisher's unlocked npm dependency resolution could not find Babel code-frame 7.29.17. The registry subsequently provided that version; generated and verified npm lockfile v3 for unchanged package.json (121 dependencies with registry integrity hashes). Both review branches use exactly the same lockfile and CI uses `npm ci`. Clean install, all 112 React unit tests, integration build, and local npm audit (zero reported vulnerabilities) passed.

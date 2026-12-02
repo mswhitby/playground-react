@@ -29,6 +29,13 @@
 :root[data-theme="light"] .code-editor-wrap .cm-builtin {color:#6b2a9c;}
 .code-editor-wrap .CodeMirror-hints {z-index:120;}
 
-/* Collapsed imported starter documentation is still part of the editable source. */
-.starter-comment-fold { border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; font: inherit; color: inherit; opacity: .75; background: transparent; cursor: pointer; }
-.starter-comment-fold:hover, .starter-comment-fold:focus-visible { opacity: 1; }
+/* Native reversible folding for editable source, independent of code content. */
+.code-editor-wrap .CodeMirror-foldgutter {width:16px;}
+.code-editor-wrap .CodeMirror-foldgutter-open,
+.code-editor-wrap .CodeMirror-foldgutter-folded {color:var(--muted);text-align:center;cursor:pointer;}
+.code-editor-wrap .CodeMirror-foldgutter-open:hover,
+.code-editor-wrap .CodeMirror-foldgutter-folded:hover {color:var(--text);}
+.code-editor-wrap .editor-fold-widget {border:1px solid var(--border);border-radius:4px;padding:0 5px;font:inherit;color:var(--muted);background:var(--surface-2);cursor:pointer;}
+.code-editor-wrap .editor-fold-widget:hover,
+.code-editor-wrap .editor-fold-widget:focus-visible {color:var(--text);border-color:var(--text);}
+

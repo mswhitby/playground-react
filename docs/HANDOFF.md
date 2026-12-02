@@ -9,6 +9,10 @@
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
 
+## December 2, 2026 — reversible editor folding
+
+- Shared CodeMirror editor now uses locally bundled native fold/unfold gutter and Ctrl+Q on a block’s first line, with inline expand controls. Language modes provide function/class/indentation/brace/tag folds; custom token-aware Python triple-quoted documentation and contiguous full-line comment ranges preserve TODO/FIXME cues. Catalog metadata only determines initial default folds for untouched/reset imported starters; modified drafts remain open on reload and can be folded on demand using live line positions. Folding is display-only; it never changes saved or executed source. No new dependencies or runtime services. Tests and isolated review publication are tracked in the canonical handoff.
+
 ## December 2, 2026 — follow-up Solve / Learn refinements and central licensing
 
 - Solve renders the exact pre-task instructional context before an explicit parameter checklist. Learn keeps the complete content and retains the selected page when switching tabs on the same activity. New activities still start at their first step. Original public checks and starter folds remain unchanged.

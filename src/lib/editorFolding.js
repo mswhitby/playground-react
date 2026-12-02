@@ -46,6 +46,36 @@ export function documentationRange(cm, start) {
     commentBlockRange(cm, start.line, mode.lineComment) || undefined;
 }
 
+/**
+ * Summarize a validated documentation fold without changing its source range.
+ * A single-line quote-only opener uses the first nonblank description instead.
+ */
+export function documentationFoldPreview(cm, from, to) {
+  const first = cm.getLine(from.line).slice(from.ch).trimEnd();
+  const quoted = /^((?:[rub]{1,2})?)("""|''')/i.exec(first);
+  if (quoted) {
+    const [opening,,delimiter] = quoted;
+    let summary = first.slice(opening.length).trim();
+    for (let line = from.line + 1; !summary && line <= to.line; line++) {
+      // The range ends at the closing delimiter, not any trailing code.
+      const part = line === to.line
+        ? cm.getLine(line).slice(0, to.ch - delimiter.length)
+        : cm.getLine(line);
+      summary = part.trim();
+    }
+    return opening + summary + '…' + delimiter;
+  }
+
+  const prefix = cm.getModeAt(from).lineComment;
+  if (!prefix) return first + '…';
+  let summary = first;
+  for (let line = from.line + 1; summary.slice(prefix.length).trim() === '' && line <= to.line; line++) {
+    const candidate = cm.getLine(line).trim();
+    if (candidate.slice(prefix.length).trim()) summary = candidate;
+  }
+  return summary + '…';
+}
+
 // Keep native indentation/brace/tag and block-comment helpers for code. Avoid
 // indent-fold on lines inside Python multiline strings or comments.
 export function editorFoldRange(cm, start, nativeFold) {

@@ -19,7 +19,7 @@ import 'codemirror/addon/fold/indent-fold.js';
 import 'codemirror/addon/fold/brace-fold.js';
 import 'codemirror/addon/fold/comment-fold.js';
 import 'codemirror/addon/fold/xml-fold.js';
-import { documentationRange, editorFoldRange } from '../../lib/editorFolding.js';
+import { documentationRange, documentationFoldPreview, editorFoldRange } from '../../lib/editorFolding.js';
 
 export function modeForLanguage(language) {
   if (language === 'python') return 'python';
@@ -88,9 +88,11 @@ export default function CodeEditor({ value, onChange, language, starter, starter
           const count = to.line - from.line + 1;
           widget.type = 'button';
           widget.className = 'editor-fold-widget';
-          widget.textContent = '… ' + (isDocumentation ? 'documentation ' : '') + '(' + count + ' lines)';
-          widget.title = isDocumentation ? 'Expand documentation' : 'Expand folded code';
-          widget.setAttribute('aria-label', widget.title + ', ' + count + ' lines');
+          const preview = isDocumentation ? documentationFoldPreview(editor, from, to) : '';
+          widget.textContent = preview || '… (' + count + ' lines)';
+          if (isDocumentation) widget.classList.add('editor-fold-preview');
+          widget.title = (isDocumentation ? 'Expand documentation' : 'Expand folded code') + ' (' + count + ' lines)';
+          widget.setAttribute('aria-label', widget.title + (preview ? ': ' + preview : ''));
           return widget;
         }
       },

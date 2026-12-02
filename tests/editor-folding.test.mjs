@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {documentationRange,editorFoldRange} from '../src/lib/editorFolding.js';
+import {documentationRange,documentationFoldPreview,editorFoldRange} from '../src/lib/editorFolding.js';
 
 // Minimal mode-token API fixture. The browser smoke also tests the actual
 // bundled Python/C# modes, gutter, keyboard and unchanged editor source.
@@ -49,4 +49,23 @@ test('real code delegates to the existing language-specific fold helper',()=>{
   const python=editor(['def demo():','    pass']);
   const fallback=(cm,start)=>range(start.line,cm.getLine(start.line).length,1,8);
   assert.deepEqual(editorFoldRange(python,at(0),fallback),range(0,11,1,8));
+});
+
+test('collapsed triple-quoted documentation previews its actual opening description',()=>{
+  const cm=editor(['def demo():','    """Calculate currency left after an exchange.','    more','    """ # after']);
+  assert.equal(documentationFoldPreview(cm,{line:1,ch:4},{line:3,ch:7}), '"""Calculate currency left after an exchange.…"""');
+});
+test('quote-only openers keep their exact prefix and use the first meaningful line',()=>{
+  const cm=editor(["    r'''", '    ', '    Explain <value> & text.', "    ''' # after"]);
+  assert.equal(documentationFoldPreview(cm,{line:0,ch:4},{line:3,ch:7}), "r'''Explain <value> & text.…'''");
+  const empty=editor(['"""','   ','""" # after']);
+  assert.equal(documentationFoldPreview(empty,at(0),{line:2,ch:3}), '"""…"""');
+  const closing=editor(['"""','    On the closing line.""" # after']);
+  assert.equal(documentationFoldPreview(closing,at(0),{line:1,ch:closing.getLine(1).indexOf(' # after')}), '"""On the closing line.…"""');
+});
+test('folded comments preserve first meaningful comment text, not a generic label',()=>{
+  const python=editor(['  # Student-written note', '  # more details']);
+  assert.equal(documentationFoldPreview(python,{line:0,ch:2},{line:1,ch:16}), '# Student-written note…');
+  const csharp=editor(['  //', '  // Summary', '  // deeper'],{name:'clike',lineComment:'//'});
+  assert.equal(documentationFoldPreview(csharp,{line:0,ch:2},{line:2,ch:11}), '// Summary…');
 });

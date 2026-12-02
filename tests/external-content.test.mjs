@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {externalPracticeActivities,publicContentMetadata,externalLearnPages,validatedStarterFolds} from '../src/lib/externalContent.js';
+import {externalPracticeActivities,publicContentMetadata,externalLearnPages,externalSolveStatement,validatedStarterFolds} from '../src/lib/externalContent.js';
 import {publishedCs1Challenges} from '../src/lib/cs1ChallengeBank.js';
 import {applyCs1PublishedMetadata} from '../src/lib/cs1Integration.js';
 import {courseProgress} from '../src/lib/completion.js';
@@ -52,4 +52,26 @@ test('optional solve and documentation folds are allowed without changing old ca
   assert.equal(item.starter,starter);
   assert.deepEqual(validatedStarterFolds(starter,[{start:0,end:2},{start:2,end:3}]),[]);
   assert.deepEqual(validatedStarterFolds(starter,[{start:0,end:4}]),[]);
+});
+
+test('Solve keeps pre-task instructions and links, then only the concise task descriptions',()=>{
+  const instructions='# Instructions\n\nContext [ref][r].\n\n> Original guidance.\n\n## 1. Task heading\n\nFull examples.\n\n[r]: https://example.com';
+  const result=externalSolveStatement({instructions,solve:'1. `a(value)`: return the value.'});
+  assert.match(result,/^# Instructions/);
+  assert.ok(result.includes('Context [ref][r].'));
+  assert.ok(result.includes('> Original guidance.'));
+  assert.ok(result.includes('[r]: https://example.com'));
+  assert.ok(result.indexOf('Original guidance')<result.indexOf('## Tasks'));
+  assert.ok(result.includes('a(value)'));
+  assert.ok(!result.includes('Full examples.'));
+  assert.equal(externalSolveStatement({instructions:'Unchanged old markdown',solve:null}).startsWith('Unchanged old markdown'),true);
+});
+test('single task overview preserves its context without repeating objectives',()=>{
+  const instructions='# Instructions\n\nContext.\n\nThe objectives are simple:\n\n- Modify code.\n- Test it.\n\nAfterward.';
+  const result=externalSolveStatement({instructions,solve:'Change `hello()`.'});
+  assert.ok(result.includes('Context.'));
+  assert.ok(result.includes('## Tasks'));
+  assert.ok(!result.includes('Modify code.'));
+  assert.ok(!result.includes('The objectives are simple:'));
+  assert.ok(externalLearnPages('Intro',instructions)[1].includes('Modify code.'));
 });

@@ -9,6 +9,12 @@
 **Read first:** canonical `mswhitby/playground/AGENTS.md` and `mswhitby/playground/docs/HANDOFF.md`, then local `AGENTS.md`.  
 **Purpose:** A reliable start-of-chat snapshot. Re-check live GitHub state before acting; this document is not a substitute for current PR or build status.
 
+## December 2, 2026 — follow-up Solve / Learn refinements and central licensing
+
+- Solve renders the exact pre-task instructional context before an explicit parameter checklist. Learn keeps the complete content and retains the selected page when switching tabs on the same activity. New activities still start at their first step. Original public checks and starter folds remain unchanged.
+- Imported practice links use `Source: [provider] · License: [name]` with a same-site centralized complete license notice (generated from the packaged catalog). A separate tab retains the student's workspace. The canonical publisher validates the central page; other sources without a packaged notice retain their existing fallback.
+- No new services or production release; test results and publication are tracked in the canonical handoff.
+
 ## December 2, 2026 — Exercism Solve / Learn and starter documentation
 
 - Draft PR #17 only: the eight optional Exercism activities now read a concise author-supplied Solve prompt, with the full introduction on Learn step 1, instructions on step 2, and each numbered task on subsequent pages. Original examples, reference links, public checks, IDs, attribution and zero-point behavior are retained.

@@ -83,7 +83,7 @@ export default function SignalRelayChallenge({data,onBack}){
       <div className="signal-left">
         <section className="signal-panel signal-instructions">
           <div className="pane-header"><div className="tabs compact" role="tablist" aria-label="Activity views">
-            {['solve','learn'].map(v=><button key={v} role="tab" aria-selected={tab===v} className={tab===v?'active':''} onClick={()=>{setTab(v);setStep(0);}}>{v==='solve'?'Solve':'Learn'}</button>)}
+            {['solve','learn'].map(v=><button key={v} role="tab" aria-selected={tab===v} className={tab===v?'active':''} onClick={()=>setTab(v)}>{v==='solve'?'Solve':'Learn'}</button>)}
           </div><span className="challenge-points">No official points</span></div>
           <div className="signal-copy" role="tabpanel">
             {tab==='solve'?<><h2>Mission</h2><p>Write the ChooseMove method to collect at least four signals without leaving the three lanes or hitting a jammer.</p>

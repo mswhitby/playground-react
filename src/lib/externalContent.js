@@ -46,11 +46,10 @@ export function externalPracticeActivities(catalog) {
   });
 }
 
-/** Keep the full introduction and each numbered upstream task on its own page. */
-export function externalLearnPages(introduction, instructions) {
-  const intro = introduction.trim();
+/** Split the original instructions at numbered task headings, outside fences. */
+function externalInstructionSections(instructions) {
   const pages = [[]], references = [];
-  let fence = null;
+  let fence = null, firstList = null;
   for (const line of instructions.split(/\r?\n/)) {
     const match = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
     if (fence) {
@@ -62,14 +61,36 @@ export function externalLearnPages(introduction, instructions) {
       continue;
     } else if (/^ {0,3}##\s+\d+[.)]\s+/.test(line)) {
       pages.push([]);
+    } else if (pages.length===1 && firstList===null && /^ {0,3}(?:[-+*]|\d+[.)])\s+/.test(line)) {
+      firstList=pages[0].length;
     }
     pages[pages.length - 1].push(line);
   }
   const sections = pages.map(lines => lines.join('\n').trim()).filter(Boolean);
+  const withReferences = content => content + (references.length ? '\n\n' + references.join('\n') : '');
+  // A one-task exercise such as Hello World uses an objectives list rather than numbered headings.
+  const overview = pages.length>1 ? pages[0].join('\n').trim()
+    : firstList!==null ? pages[0].slice(0,firstList).join('\n').trim().replace(/\n+The objectives are simple:\s*$/i,'')
+    : '';
+  return {sections:sections.map(withReferences),overview:overview?withReferences(overview):''};
+}
+
+/** Keep the full introduction and each numbered upstream task on its own page. */
+export function externalLearnPages(introduction, instructions) {
+  const intro=introduction.trim();
   return [
     /^#\s/.test(intro) ? intro : '# Introduction\n\n' + intro,
-    ...sections.map(section => section + (references.length ? '\n\n' + references.join('\n') : ''))
+    ...externalInstructionSections(instructions).sections
   ];
+}
+
+/** Original pre-task context, then the teacher-facing concise task prompt. */
+export function externalSolveStatement(task) {
+  const summary=typeof task.solve==='string'?task.solve.trim():'';
+  const guidance='Use Check to run the published examples. Open Learn for the full instructions and task examples.';
+  if(!summary) return task.instructions+'\n\n'+guidance;
+  const {overview}=externalInstructionSections(task.instructions);
+  return [overview,'## Tasks\n\n'+summary,guidance].filter(Boolean).join('\n\n');
 }
 
 /** Only accept complete, non-overlapping, in-bounds multiline starter ranges. */

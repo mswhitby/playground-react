@@ -8,7 +8,7 @@ import CodePane from '../components/course/CodePane.jsx';
 import {cs1ChallengeDraftKey,cs1ChallengeStatement,PYTHON_ONLY_NOTICE} from '../lib/cs1ChallengeBank.js';
 
 import LearningResources from '../components/course/LearningResources.jsx';
-import {externalLearnPages} from '../lib/externalContent.js';
+import {externalLearnPages,externalSolveStatement} from '../lib/externalContent.js';
 import {guidedSteps} from '../lib/lessonSections.js';
 
 const draftKey=(id,lang)=>'designlab:challenge-code:'+id+':'+lang;
@@ -46,7 +46,7 @@ export default function ChallengeDetail({challengeId,onBack,publishedChallenge=n
     : guide.steps.length ? guide.steps.map(section=>guide.intro+'\n\n'+section) : [learn];
   const page=Math.min(step,Math.max(0,learnPages.length-1));
   const statement=task.practiceOnly
-    ? (task.solve || task.instructions)+'\n\nUse Check to run the published examples. Open Learn for the full instructions and task examples.'
+    ? externalSolveStatement(task)
     : isPublishedCs1 ? cs1ChallengeStatement({...task,skills:null}) : getChallengeStatement(challengeId);
   return <div className="challenge-detail-page">
     <div className="challenge-breadcrumb">
@@ -69,7 +69,7 @@ export default function ChallengeDetail({challengeId,onBack,publishedChallenge=n
         <div className="pane-header">
           <div className="tabs compact" role="tablist" aria-label="Activity views">
             {['solve','learn'].map(view=><button key={view} role="tab" className={tab===view?'active':''} aria-selected={tab===view}
-              onClick={()=>{setTab(view);if(view==='learn' && tab!=='learn')setStep(0);}}>{view==='solve'?'Solve':'Learn'}</button>)}
+              onClick={()=>setTab(view)}>{view==='solve'?'Solve':'Learn'}</button>)}
           </div><span className="challenge-points">Practice only</span>
         </div>
         <div className="markdown-preview challenge-markdown" role="tabpanel" ref={markdownRef}>

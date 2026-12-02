@@ -39,3 +39,6 @@
 .code-editor-wrap .editor-fold-widget:hover,
 .code-editor-wrap .editor-fold-widget:focus-visible {color:var(--text);border-color:var(--text);}
 
+
+/* Documentation retains its descriptive first line and original delimiters. */
+.code-editor-wrap .editor-fold-preview {white-space:nowrap;text-align:left;}
